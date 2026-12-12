@@ -49,12 +49,12 @@ jobs:
         if: steps.version.outputs.skip != 'true'
         run: |
           mkdir -p dist
-          zip -X -r "dist/coins-texture-${{ steps.version.outputs.version }}.zip" pack.mcmeta assets $(ls pack.png 2>/dev/null)
+          zip -X -r "dist/coins-texture.zip" pack.mcmeta assets $(ls pack.png 2>/dev/null)
       - name: Publish GitHub release
         if: steps.version.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          gh release create "$VERSION" "dist/coins-texture-${VERSION}.zip" \
+          gh release create "$VERSION" "dist/coins-texture.zip" \
             --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
