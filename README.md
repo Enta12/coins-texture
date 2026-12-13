@@ -2,6 +2,8 @@
 
 Portraits for Yasuu19, DwayneThePhoque & FroggEater on items `coins:coin_yasuu19_gold`, `coins:coin_yasuu19_netherite`, `coins:coin_dwaynethephoque_gold`, `coins:coin_dwaynethephoque_copper` (unoxidized), `coins:coin_dwaynethephoque_netherite`, `coins:coin_froggeater_iron`, and `coins:coin_froggeater_netherite`.
 
+It also carries the four **Pacte de Balca** seal textures of the Muerte datapack (`muerte:pact_neuf`, `pact_fissure`, `pact_effrite`, `pact_mourant`, lease 4 to 1), in `assets/muerte/`. In game, run `/function muerte:pact/use_pack` to switch the Pacte to these models.
+
 **Minecraft 26.3** (resource pack format **97.1**) — also requires the datapack or plugin that registers these items.
 
 ## Installation
