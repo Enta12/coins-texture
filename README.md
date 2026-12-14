@@ -6,6 +6,8 @@ It also carries the four **Pacte de Balca** seal textures of the Muerte datapack
 
 **Minecraft 26.3** (resource pack format **97.1**) — also requires the datapack or plugin that registers these items.
 
+It also carries the skins of the Muerte **zombies à skin** (`assets/muerte/textures/entity/zombie/<id>.png`, standard 64x64 player skin). To add a variant, drop the PNG there and register it in the datapack with `/function muerte:zskin/add {id:"x",texture:"muerte:entity/zombie/x",model:"wide",health:100}`.
+
 ## Installation
 
 1. Download **`coins-texture.zip`** from the [GitHub releases](https://github.com/Enta12/coins-texture/releases) (not “Source code (zip)”).
