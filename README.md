@@ -6,7 +6,7 @@ It also carries the four **Pacte de Balca** seal textures of the Muerte datapack
 
 **Minecraft 26.3** (resource pack format **97.1**) — also requires the datapack or plugin that registers these items.
 
-It also carries the skins of the Muerte **zombies à skin** (`assets/muerte/textures/entity/zombie/<id>.png`, standard 64x64 player skin). To add a variant, drop the PNG there and register it in the datapack with `/function muerte:zskin/add {id:"x",texture:"muerte:entity/zombie/x",model:"wide",health:100}`.
+It also carries the skins of the Muerte **skin zombies** and of the Pacte shop priest, shown through the client mod **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Fabric / NeoForge, available for 26.3). The datapack puts each variant in a scoreboard team (`muerte.zs_<id>`, `muerte.shop_balca`); ETF matches the team in `assets/minecraft/optifine/random/entity/{zombie,villager}/*.properties` and swaps the texture on the client only. Without ETF, players simply see the vanilla zombie or villager. To add a variant: drop `<id>.png` in `.../entity/zombie/`, add a `skins.N` / `teams.N` pair to `zombie.properties`, and register it in the datapack with `/function muerte:zskin/add {id:"x",player:"X",weight:1,health:100}`.
 
 ## Installation
 
