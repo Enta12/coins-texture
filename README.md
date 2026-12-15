@@ -1,6 +1,6 @@
 # Coins — resource pack
 
-Portraits for Yasuu19, DwayneThePhoque & FroggEater on items `coins:coin_yasuu19_gold`, `coins:coin_yasuu19_netherite`, `coins:coin_dwaynethephoque_gold`, `coins:coin_dwaynethephoque_copper` (unoxidized), `coins:coin_dwaynethephoque_netherite`, `coins:coin_froggeater_iron`, and `coins:coin_froggeater_netherite`.
+Portraits for Yasuu19, DwayneThePhoque & FroggEater on items `coins:coin_yasuu19_gold`, `coins:coin_yasuu19_netherite`, `coins:coin_dwaynethephoque_gold`, `coins:coin_dwaynethephoque_copper` (unoxidized), `coins:coin_dwaynethephoque_netherite`, `coins:coin_froggeater_iron`, and `coins:coin_froggeater_netherite`. Netherite coins also exist for naretek, l0knar, nicoliche, sisiou12, rarekhan, flowwppi, in_hiraeth, crayzspider, sleepymikki, knopfler77 and marteatime (`coins:coin_<portrait>_netherite`).
 
 It also carries the four **Pacte de Balca** seal textures of the Muerte datapack (`muerte:pact_neuf`, `pact_fissure`, `pact_effrite`, `pact_mourant`, lease 4 to 1), in `assets/muerte/`. In game, run `/function muerte:pact/use_pack` to switch the Pacte to these models.
 
