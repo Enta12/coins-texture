@@ -1,18 +1,20 @@
-# Coins — resource pack
+# Pepintrie — server resource pack
 
 Portraits for Yasuu19, DwayneThePhoque & FroggEater on items `coins:coin_yasuu19_gold`, `coins:coin_yasuu19_netherite`, `coins:coin_dwaynethephoque_gold`, `coins:coin_dwaynethephoque_copper` (unoxidized), `coins:coin_dwaynethephoque_netherite`, `coins:coin_froggeater_iron`, and `coins:coin_froggeater_netherite`. Netherite coins also exist for naretek, l0knar, nicoliche, sisiou12, rarekhan, flowwppi, in_hiraeth, crayzspider, sleepymikki, knopfler77, marteatime, kwarzapatt, enta12 and planplan (`coins:coin_<portrait>_netherite`).
+
+This is the single resource pack of the Pepintrie server. It serves the [coin datapack](https://github.com/Enta12/coin-datapack), the [Muerte datapack](https://github.com/Enta12/muerte-datapack) and the [zombie skins datapack](https://github.com/Enta12/zombie-skins). The zombie skin teams are `zskin.<id>`.
 
 It also carries the four **Pacte de Balca** seal textures of the Muerte datapack (`muerte:pact_neuf`, `pact_fissure`, `pact_effrite`, `pact_mourant`, lease 4 to 1), in `assets/muerte/`. In game, run `/function muerte:pact/use_pack` to switch the Pacte to these models.
 
 **Minecraft 26.3** (resource pack format **97.1**) — also requires the datapack or plugin that registers these items.
 
-It also carries the skins of the Muerte **skin zombies** and of the Pacte shop priest, shown through the client mod **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Fabric / NeoForge, available for 26.3). The datapack puts each skin in a scoreboard team (`muerte.zs_<id>`, `muerte.shop_balca`); ETF matches the team in `assets/minecraft/optifine/random/entity/{zombie,villager}/*.properties` and swaps the texture on the client only. Without ETF, players see the vanilla zombie or villager. The shop villagers also get blank (fully transparent) versions of their vanilla biome-type, profession and level layers (`villager/type`, `villager/profession`, `villager/profession_level`), only for the shop teams, so the vanilla cleric robe and cape do not draw over the custom skin. ETF requires textures named `zombie<N>.png` / `villager<N>.png` (N from 2) and refers to them by number.
+It also carries the skins of the Muerte **skin zombies** and of the Pacte shop priest, shown through the client mod **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)** (Fabric / NeoForge, available for 26.3). The datapack puts each skin in a scoreboard team (`zskin.<id>`, `muerte.shop_balca`); ETF matches the team in `assets/minecraft/optifine/random/entity/{zombie,villager}/*.properties` and swaps the texture on the client only. Without ETF, players see the vanilla zombie or villager. The shop villagers also get blank (fully transparent) versions of their vanilla biome-type, profession and level layers (`villager/type`, `villager/profession`, `villager/profession_level`), only for the shop teams, so the vanilla cleric robe and cape do not draw over the custom skin. ETF requires textures named `zombie<N>.png` / `villager<N>.png` (N from 2) and refers to them by number.
 
 To add or update a zombie skin: `python3 tools/add_zombie_skin.py <id> <skin.png>` (remove one with `--remove <id>`) (64x32/64x64 player layout), then register it in game with `/function muerte:zskin/add {id:"<id>",player:"<name>",weight:1,health:100}`. A player may have several skins.
 
 ## Installation
 
-1. Download **`coins-texture.zip`** from the [GitHub releases](https://github.com/Enta12/coins-texture/releases) (not “Source code (zip)”).
+1. Download **`pepintrie-resourcepack.zip`** from the [GitHub releases](https://github.com/Enta12/pepintrie-resourcepack/releases) (not “Source code (zip)”).
 2. Place the file in `%appdata%\.minecraft\resourcepacks\` **without extracting it**.
 3. Enable the pack in *Options → Resource Packs*.
 
@@ -117,7 +119,7 @@ Without the resource pack, the item keeps the vanilla nugget appearance but stil
 | Item | `assets/coins/items/coin_….json` |
 | Datapack | `give.mcfunction` + `help.mcfunction` |
 | Optional | Update `pack.mcmeta` description |
-| Release | Rebuild `coins-texture.zip` (see below) |
+| Release | Rebuild `pepintrie-resourcepack.zip` (see below) |
 
 ## Local folder vs `.zip` archive
 
@@ -142,7 +144,7 @@ assets/coins/textures/item/coin_yasuu19_gold.png   ✅
 | Folder in `resourcepacks/` | Windows handles paths → OK |
 | Zip with `\` in entries | Game cannot resolve paths → broken pack or missing textures |
 
-The GitHub “Source code” zip also includes a subfolder (`coins-texture-26.3/`): unusable as a Minecraft zip as-is. Use the **`coins-texture.zip`** release asset instead.
+The GitHub “Source code” zip also includes a subfolder (`pepintrie-resourcepack-26.3/`): unusable as a Minecraft zip as-is. Use the **`pepintrie-resourcepack.zip`** release asset instead.
 
 ## Creating the archive for a release
 
@@ -150,7 +152,7 @@ From the pack root (where `pack.mcmeta` lives):
 
 ```powershell
 $root = (Get-Location).Path
-$outZip = Join-Path $root "coins-texture.zip"
+$outZip = Join-Path $root "pepintrie-resourcepack.zip"
 if (Test-Path $outZip) { Remove-Item $outZip }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -160,7 +162,7 @@ $zip = [System.IO.Compression.ZipFile]::Open($outZip, [System.IO.Compression.Zip
 
 Get-ChildItem -Recurse $root -File | Where-Object {
   $_.FullName -notmatch '\\.git\\' -and
-  $_.Name -ne 'coins-texture.zip' -and
+  $_.Name -ne 'pepintrie-resourcepack.zip' -and
   $_.Name -ne '.gitignore' -and
   $_.Name -ne 'README.md'
 } | ForEach-Object {
@@ -178,4 +180,4 @@ Verify that zip entries use `/` (not `\`).
 
 With **7-Zip**: zip the **contents** of the folder (`pack.mcmeta`, `assets/`), not the parent folder.
 
-Then publish `coins-texture.zip` as a release asset on GitHub.
+Then publish `pepintrie-resourcepack.zip` as a release asset on GitHub.
